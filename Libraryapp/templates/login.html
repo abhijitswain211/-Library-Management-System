@@ -1,0 +1,93 @@
+<!--{% load static %}-->
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <meta http-equiv="X-UA-Compatible" content="IE=edge">-->
+<!--    <meta name="viewport" content="width=device-width, initial-scale=1.0">-->
+<!--    <title>Login</title>-->
+<!--    <link rel="stylesheet" href="{% static 'css/login.css' %}">-->
+<!--</head>-->
+<!--<body style="background-image: url('{% static "image\tri-.jpg" %}'); background-size: cover; background-repeat: no-repeat;">-->
+<!--    <h2 align="center">Login Page</h2>-->
+<!--<form action="" method="post">-->
+<!--    {% csrf_token %}-->
+<!--    <h3 style="color:black;" align="center"><u>{{ data }}</u></h3>-->
+<!--    <div id="div3">-->
+<!--        <table align="center" id="table1">-->
+<!--            <tr>-->
+<!--                <td><label for="txtName">User Name:</label></td>-->
+<!--                <td><input name="userName" type="text" id="txtName" required></td>-->
+<!--            </tr>-->
+<!--            <tr>-->
+<!--                <td><label for="txtPswd">Password:</label></td>-->
+<!--                <td><input name="userPassword" type="password" id="txtPswd" required></td>-->
+<!--            </tr>-->
+<!--            <tr>-->
+<!--                <td colspan="2" align="center">-->
+<!--                    <input type="submit" name="btnSub" value="Submit">-->
+<!--                </td>-->
+<!--            </tr>-->
+<!--            <tr>-->
+<!--                <td colspan="2" align="right">-->
+<!--                    <a href="{% url 'register' %}">Admin Sign Up</a>-->
+<!--                </td>-->
+<!--            </tr>-->
+<!--            <tr>-->
+<!--                <td colspan="2" align="right">-->
+<!--                    <a href="{% url 'addstud' %}">Student Sign Up</a>-->
+<!--                </td>-->
+<!--            </tr>-->
+<!--        </table>-->
+<!--    </div>-->
+<!--</form>-->
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body style="background-image: url('{% static "image/tri-.jpg" %}'); background-size: cover; background-repeat: no-repeat;">
+
+    <h2 align="center">Login Page</h2>
+
+    <form action="" method="post">
+        {% csrf_token %}
+        <h3 style="color:black;" align="center"><u>{{ data }}</u></h3>
+
+        <div id="div3">
+            <table align="center" id="table1">
+                <tr>
+                    <td><label for="userName">User Name:</label></td>
+                    <td><input name="userName" type="text" id="userName" required></td>
+                </tr>
+                <tr>
+                    <td><label for="userPassword">Password:</label></td>
+                    <td><input name="userPassword" type="password" id="userPassword" required></td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center">
+                        <input type="submit" name="btnSub" value="Submit">
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="right">
+                        <a href="{% url 'register' %}">Admin Sign Up</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="right">
+                        <a href="{% url 'addstud' %}">Student Sign Up</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </form>
+
+</body>
+</html>

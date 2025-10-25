@@ -1,0 +1,40 @@
+{% extends 'navbar/navbar.html' %}
+
+{% load static %}
+{% block content %}
+<style>
+    th{
+        color:black(240, 216, 7);
+        font-size: 30px;
+    }
+    td{
+        font-size: 20px; 
+    }
+</style>
+<div id="div1" style="background-image:url('{% static 'image\library-4992077_1280.jpg' %}'); background-repeat: no-repeat; background-size: 100%;background-size: cover; min-height: 100vh;">
+<h2 align="center" style="padding-top:50px">Issued book details </h2>
+<table border="2" class="table" style="border: 5px solid rgb(243, 181, 9);height:100px;color:black">
+    <tr>
+        <th>Id</th>
+        <th>Student Name</th>
+        <th>Issued Book</th>
+        <th>Issued Date</th>
+        <th>Ending date</th>
+        <th>Update</th>
+        <th>Delete</th>
+    </tr>
+    {% for i in issue %}
+        <tr>
+            <td>{{i.id}}
+            <td>{{i.stud_name}}</td>
+            <td>{{i.book_name}}</td>
+            <td>{{i.start_date}}</td>
+            <td>{{i.end_date}}</td>
+            <td><a href="{% url 'updt_issue' i.id %}"><img src="{% static '\image\5630.jpg' %}" width="40px" height="40px"></a></td>
+            <td><a href="{% url 'del_issue' i.id %}"><img src="{% static '\image\delete-button-delete-icon-simple-style-recycle-poster.jpg' %}" width="40px" height="40px"></a></td>
+        </tr>
+        
+    {% endfor %}
+</table>
+</div>
+{% endblock  %}

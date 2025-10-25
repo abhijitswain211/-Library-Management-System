@@ -1,0 +1,48 @@
+{% extends 'navbar/stud_navbar.html' %}
+
+{% block content %}
+{% load static %}
+<link href="{% static '/css/update_prof.css' %}" rel="stylesheet">
+<div id="div1" style="background-image:url('{% static 'image\L-shaped.jpg' %}'); background-repeat: no-repeat; background-size: 100%;background-size: cover; min-height: 100vh;">
+
+<form method="post">
+    {% csrf_token %}
+    <div id="div1" style="margin-left:30%;">
+        <h3 align="center">Update the Profile settings</h3>
+        <table align="center" width="50%" style="height:30%">
+        <tr>
+            <td>Student Name:</td>
+            <td><input type="text" name="txtName" value="{{ data.stud_name }}"></td>
+        </tr>
+        <tr>
+            <td>Student Phno:</td>
+            <td><input type="number" name="txtPhno" pattern="([+][9][1][1])?[6-9]{1}/d{9}" value="{{ data.stud_phno }}"></td>
+        </tr>
+        <tr>
+            <td>Student Course:</td>
+            <td>
+                <input type="text" name="txtCourse" value="{{ data.stud_course }}" disabled>
+            </td>
+        </tr>
+        <tr>
+            <td>Student Semster</td>
+            <td>
+                <input type="number" name='txtSem' min="1" max="8"  value="{{ data.stud_semester }}">
+            </td>
+        </tr>
+        <tr>
+            <td>Student Password</td>
+            <td>
+                <input type="password" name='txtPswd' value="{{ data.stud_password }}">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" align="center">
+                <input type="submit" name="btnSub" value="UpdateProfile">
+            </td>
+        </tr>
+</table>
+    </div>
+</form>
+{% endblock %}
+

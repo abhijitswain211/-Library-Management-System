@@ -1,0 +1,9 @@
+{% extends 'navbar/stud_navbar.html' %}
+
+{% block content %}
+
+{% load static %}
+<div id="div1" style="background-image:url('{% static 'image\library-4992077_1280.jpg' %}'); background-repeat: no-repeat; background-size: 100%;background-size: cover; min-height: 100vh;">
+<h2 align="center" style="padding-top:200px">Welcome {{ Name }} to Student Page</h2>
+</div>
+{% endblock  %}
